@@ -1,0 +1,110 @@
+{
+  "split": "validation",
+  "n_samples": 196608,
+  "brier_score": 0.1008185595452767,
+  "ece": 0.2760894295503628,
+  "n_bins": 10,
+  "bins": [
+    {
+      "bin": [
+        0.0,
+        0.1
+      ],
+      "n_samples": 0,
+      "mean_confidence": 0.05,
+      "accuracy": 0.0,
+      "fraction": 0.0
+    },
+    {
+      "bin": [
+        0.1,
+        0.2
+      ],
+      "n_samples": 0,
+      "mean_confidence": 0.15000000000000002,
+      "accuracy": 0.0,
+      "fraction": 0.0
+    },
+    {
+      "bin": [
+        0.2,
+        0.30000000000000004
+      ],
+      "n_samples": 128809,
+      "mean_confidence": 0.27662853020206246,
+      "accuracy": 0.01393536165951137,
+      "fraction": 0.6551564534505209
+    },
+    {
+      "bin": [
+        0.30000000000000004,
+        0.4
+      ],
+      "n_samples": 57040,
+      "mean_confidence": 0.33469997279471386,
+      "accuracy": 0.02664796633941094,
+      "fraction": 0.2901204427083333
+    },
+    {
+      "bin": [
+        0.4,
+        0.5
+      ],
+      "n_samples": 7422,
+      "mean_confidence": 0.4363917887283123,
+      "accuracy": 0.11492859067636756,
+      "fraction": 0.037750244140625
+    },
+    {
+      "bin": [
+        0.5,
+        0.6000000000000001
+      ],
+      "n_samples": 2356,
+      "mean_confidence": 0.5360406914975728,
+      "accuracy": 0.350169779286927,
+      "fraction": 0.011983235677083334
+    },
+    {
+      "bin": [
+        0.6000000000000001,
+        0.7000000000000001
+      ],
+      "n_samples": 483,
+      "mean_confidence": 0.6437418802677968,
+      "accuracy": 0.6625258799171843,
+      "fraction": 0.0024566650390625
+    },
+    {
+      "bin": [
+        0.7000000000000001,
+        0.8
+      ],
+      "n_samples": 225,
+      "mean_confidence": 0.7416218360265096,
+      "accuracy": 0.8311111111111111,
+      "fraction": 0.0011444091796875
+    },
+    {
+      "bin": [
+        0.8,
+        0.9
+      ],
+      "n_samples": 167,
+      "mean_confidence": 0.8434215516387346,
+      "accuracy": 0.9101796407185628,
+      "fraction": 0.0008494059244791666
+    },
+    {
+      "bin": [
+        0.9,
+        1.0
+      ],
+      "n_samples": 106,
+      "mean_confidence": 0.940487597348555,
+      "accuracy": 0.8584905660377359,
+      "fraction": 0.0005391438802083334
+    }
+  ],
+  "note": "All calibration computed on validation set only."
+}

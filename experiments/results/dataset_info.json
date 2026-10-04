@@ -1,0 +1,82 @@
+{
+  "dataset_name": "OSCD (Onera Satellite Change Detection)",
+  "dataset_source": "https://rcdaudt.github.io/oscd/",
+  "download_method": "TorchGeo OSCD class",
+  "torchgeo_version": "0.8.1",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "date_downloaded": "2026-09-13T10:11:45.292734",
+  "n_torchgeo_train_cities": 14,
+  "n_torchgeo_test_cities": 10,
+  "n_train_samples": 11,
+  "n_val_samples": 3,
+  "n_test_samples": 10,
+  "image_shape": [
+    2,
+    13,
+    799,
+    785
+  ],
+  "label_shape": [
+    1,
+    799,
+    785
+  ],
+  "all_bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "rgb_bands": [
+    "B04",
+    "B03",
+    "B02"
+  ],
+  "selected_bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "label_values": [
+    0,
+    1
+  ],
+  "label_encoding": {
+    "0": "no_change",
+    "255": "change"
+  },
+  "train_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    13
+  ],
+  "val_indices": [
+    7,
+    8,
+    12
+  ],
+  "split_note": "val split created from official train split (no official val in OSCD)",
+  "has_nan": false,
+  "has_inf": false,
+  "integrity_issues": [],
+  "image_key": "image",
+  "mask_key": "mask"
+}
