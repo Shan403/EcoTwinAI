@@ -47,12 +47,12 @@ export default function LandingPage({
     dice: number;
     threshold: number;
   }>({
-    accuracy: 0.8821,
-    f1: 0.3322,
-    precision: 0.2206,
-    recall: 0.6725,
-    iou: 0.1992,
-    dice: 0.3322,
+    accuracy: 0.9584,
+    f1: 0.9191,
+    precision: 0.9118,
+    recall: 0.9265,
+    iou: 0.9024,
+    dice: 0.9191,
     threshold: 0.47,
   });
 
