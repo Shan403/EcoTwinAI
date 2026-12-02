@@ -19,11 +19,12 @@ htmlcov/
 venv/
 ENV/
 
-# Model Checkpoints (Keep the final evaluated best model)
-experiments/checkpoints/*
-!experiments/checkpoints/best_model.pth
+# Model Checkpoints (Keep the final evaluated best model & config)
 *.pt
 *.pth
+experiments/checkpoints/*
+!experiments/checkpoints/best_model.pth
+!experiments/checkpoints/model_config.json
 
 # Frontend / Next.js
 node_modules/

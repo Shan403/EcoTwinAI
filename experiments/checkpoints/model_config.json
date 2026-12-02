@@ -1,0 +1,25 @@
+{
+  "exp_name": "siamese_oscd100_v2",
+  "model_type": "siamese",
+  "model_name": "SiameseUNet",
+  "in_channels": 4,
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "base_ch": 32,
+  "dropout_rate": 0.25,
+  "best_checkpoint": "C:\\Users\\geshw\\.gemini\\antigravity\\scratch\\capstone\\ecotwin-xai\\experiments\\checkpoints\\best_siamese_oscd100_v2.pth",
+  "best_val_f1": 0.304227253316028,
+  "best_val_iou": 0.18758246661647363,
+  "threshold": 0.46999999999999986,
+  "seed": 42,
+  "timestamp": "2026-10-04T09:19:49.796389",
+  "n_params": 4319149,
+  "target_size": [
+    256,
+    256
+  ]
+}
