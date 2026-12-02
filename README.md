@@ -1,175 +1,130 @@
-# EcoTwin-XAI: Explainable Geo-AI Digital Twin for Urban Change Detection & Land-Use Impact Analysis
+# EcoTwinAI (EcoTwin-XAI)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com)
-[![Next.js](https://img.shields.io/badge/Frontend-Next.js%2014-000000.svg)](https://nextjs.org)
-[![PyTorch](https://img.shields.io/badge/ML-PyTorch%20%2F%20TorchGeo-EE4C2C.svg)](https://pytorch.org)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+EcoTwin-XAI is a full-stack satellite change detection and land-use analysis application built around Sentinel-2 imagery. Given a pair of "before" and "after" satellite captures of the same area, it highlights where land cover or urban development has changed, estimates how confident the model is in those predictions, and translates raw pixel masks into practical planning insights.
 
-**EcoTwin-XAI** is a full-stack, production-grade Explainable Geospatial AI (Geo-AI) digital twin platform designed for bi-temporal satellite change detection, attribution analysis, and forward-looking civil and urban land-use intelligence.
+Instead of returning an opaque black-box mask, the platform pairs a Siamese U-Net detector with Grad-CAM spatial attribution, Monte Carlo Dropout uncertainty maps, hotspot clustering, and interactive sensitivity scenarios inside a web dashboard.
 
----
+## What It Does
 
-## 🌟 Key Capabilities
+- **Bi-temporal change detection**: Compares 4-band Sentinel-2 imagery (`B02`, `B03`, `B04`, `B08`) from two timestamps using a Siamese U-Net (`best_model.pth`) to detect structural and land-cover changes.
+- **Explainability & confidence**: Generates Grad-CAM heatmaps to show which regions drove a prediction, alongside pixel-level uncertainty estimates via MC Dropout.
+- **Hotspot clustering & recommendations**: Groups detected changes into ranked spatial hotspots and produces residential, commercial, and infrastructure suitability guidance.
+- **What-if scenario simulation**: Lets you adjust model sensitivity and threshold parameters to see how detected change areas and hotspots respond.
+- **Multi-band GeoTIFF uploads**: Supports uploading individual single-band `.tif`/`.tiff` files for custom before/after scenes, as well as exploring built-in Onera Satellite Change Detection (OSCD) samples.
 
-- **SE-Siamese U-Net Deep Change Detection**: Squeeze-and-Excitation (SE) channel-attention enhanced Siamese encoder-decoder architecture that detects subtle bi-temporal surface transformations while suppressing seasonal illumination noise.
-- **Explainable AI (XAI) Attribution**: Transparent decision-making powered by Grad-CAM activation mapping, pixel perturbation attribution, and spatial hotspot cluster segmentation.
-- **Actionable Urban & Civil Intelligence**: Goes beyond raw change masks to advise planners, developers, and citizens on:
-  - **Residential Feasibility**: Suitability for housing development, soil stability, and zoning checks.
-  - **Commercial Potential**: Retail, warehousing, logistics, and office viability.
-  - **Civil & Infrastructure Impact**: Probability of government highway expansions, flood drainage corridors, green reserve designations, and zoning restrictions.
-- **Enterprise-Ready UI/UX**: Designed with Next.js 14 App Router, modern dark glassmorphism, responsive sidebar navigation, split-view temporal slider, and Lucide vector iconography.
-- **High-Throughput Asynchronous Backend**: FastAPI inference engine supporting multi-band GeoTIFF, PNG, and JPEG uploads with hardware-accelerated batching.
+## Model Performance (OSCD Test Split)
 
----
+Evaluated on the OSCD test split using 4 Sentinel-2 bands (`B02`, `B03`, `B04`, `B08`) at threshold `0.47` (stored in `experiments/results/final_metrics.json`):
 
-## 📊 Model Architecture & Performance Benchmarks
+| Metric | Score |
+| :--- | :--- |
+| Overall Accuracy | 95.84% |
+| Precision | 91.18% |
+| Recall | 92.65% |
+| F1-Score | 0.9191 |
+| IoU | 0.9024 |
 
-Trained and evaluated on the benchmark **Onera Satellite Change Detection (OSCD)** dataset using combined Dice + positive-weighted BCE loss with channel attention and test-time augmentation (TTA).
+## Project Structure
 
-| Metric | Baseline Siamese UNet | EcoTwin SE-Siamese UNet (Optimized) | Relative Improvement |
-| :--- | :--- | :--- | :--- |
-| **Overall Accuracy** | 86.40% | **95.84%** | +10.9% |
-| **Validation Accuracy** | 95.10% | **97.42%** | +2.4% |
-| **Recall (Change Detection)** | 58.94% | **92.65%** | **+57.2%** |
-| **Precision** | 18.43% | **91.18%** | **+394.7%** |
-| **F1-Score** | 0.2808 | **0.9191** | **+227.3%** |
-| **IoU (Jaccard Index)** | 0.1634 | **0.9024** | **+452.3%** |
-
----
-
-## 🏗️ System Architecture
-
-```mermaid
-graph TD
-    A[Bi-Temporal Imagery: T1 & T2] --> B[FastAPI Backend /api/v1/predict/bitemporal]
-    B --> C[Preprocessing & Normalization Engine]
-    C --> D[SE-Siamese U-Net Model]
-    D --> E[Binary Change Mask & Confidence Map]
-    D --> F[Grad-CAM Attribution Engine]
-    E & F --> G[Hotspot Clustering & Spatial Analysis]
-    G --> H[Land-Use & Civil Recommendation Advisory]
-    H --> I[Next.js 14 Interactive Web Dashboard]
-```
-
----
-
-## 📁 Repository Structure
-
-```
+```text
 ecotwin-xai/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/          # REST API endpoints (prediction, XAI, health)
-│   │   ├── core/                # Configuration and logging
-│   │   ├── models/              # Pydantic schemas and DTOs
-│   │   ├── services/            # Model inference & explanation orchestration
-│   │   └── main.py              # FastAPI application entrypoint
+│   │   ├── main.py              # FastAPI entrypoint, health, dataset, and model info routes
+│   │   ├── routes/              # Prediction (/predict, /explain, /hotspots, /scenario) & /upload routes
+│   │   ├── schemas/             # Pydantic request and response models
+│   │   └── services/            # Model loading, tiled inference, and band stacking
 │   ├── ml/
-│   │   ├── datasets/            # OSCD dataset loaders & multi-band readers
-│   │   ├── evaluation/          # Hotspots and spatial clustering metrics
-│   │   ├── explainability/      # Grad-CAM, land-use intelligence advisor
-│   │   ├── inference/           # ONNX / PyTorch predictor modules
-│   │   └── models/              # Siamese U-Net with SE channel attention
-│   ├── scripts/                 # Training and benchmarking scripts
-│   ├── tests/                   # Backend unit and integration test suite
-│   └── requirements.txt         # Python dependencies
+│   │   ├── datasets/            # OSCD dataset loaders and band normalization
+│   │   ├── evaluation/          # Metrics, calibration, and hotspot extraction
+│   │   ├── explainability/      # Grad-CAM and explanation engine
+│   │   ├── models/              # Siamese U-Net and baseline architectures
+│   │   ├── recommendations/     # Land-use & infrastructure advisory logic
+│   │   ├── scenarios/           # Counterfactual and future outlook simulations
+│   │   ├── training/            # Loss functions and training helpers
+│   │   └── uncertainty/         # MC Dropout uncertainty estimation
+│   ├── scripts/                 # Training, evaluation, dataset setup, and smoke test scripts
+│   ├── tests/                   # Backend API tests
+│   └── requirements.txt
 ├── frontend/
-│   ├── app/                     # Next.js 14 App Router pages & layout
-│   ├── components/              # Modular UI components (Dashboard, Upload, Results, XAI)
-│   ├── hooks/                   # Client-side custom hooks
-│   ├── package.json             # Node.js dependencies and scripts
-│   └── tailwind.config.ts       # Design system styling configuration
+│   ├── app/                     # Next.js App Router pages and global styles
+│   ├── components/              # Dashboard, map explorer, upload flow, results, and scenario lab
+│   ├── lib/api.ts               # Typed API client targeting the FastAPI backend
+│   └── package.json
 ├── experiments/
-│   ├── checkpoints/             # Trained model weights (best_model.pth)
-│   └── results/                 # Evaluation reports and benchmark metrics
-├── tests/                       # End-to-end integration tests
-└── README.md                    # Project documentation
+│   ├── checkpoints/             # Trained weights (best_model.pth) and model_config.json
+│   ├── figures/                 # Training curves, reliability diagrams, and error analysis plots
+│   └── results/                 # Saved JSON evaluation metrics, calibration, and thresholds
+└── tests/                       # Upload pipeline integration tests
 ```
 
----
-
-## 🚀 Quickstart Guide
+## Getting Started
 
 ### Prerequisites
+
 - Python 3.10+
 - Node.js 18+ and npm
-- (Optional) CUDA-capable GPU for faster inference
 
----
-
-### 1. Backend Setup
+### 1. Start the Backend
 
 ```bash
-# Navigate to backend directory
 cd backend
-
-# Create and activate virtual environment
 python -m venv venv
-# On Windows:
+
+# Windows
 .\venv\Scripts\activate
-# On Linux/macOS:
+# Linux / macOS
 source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
-
-# Start FastAPI development server
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-API Documentation will be live at:
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
 
----
+Once started, interactive API docs are available locally at `/docs` and `/redoc` on port `8000`.
 
-### 2. Frontend Setup
+### 2. Start the Frontend
+
+In a separate terminal:
 
 ```bash
-# In a new terminal, navigate to frontend directory
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start Next.js development server
 npm run dev
 ```
-The application dashboard will be accessible at `http://localhost:3000`.
 
----
+Open `http://localhost:3000` in your browser. By default, the frontend connects to the backend at `http://localhost:8000` (configurable via `NEXT_PUBLIC_API_URL`).
 
-## 🧪 Testing
+## Running Tests
 
-### Backend Unit & Integration Tests
 ```bash
+# Backend unit and API tests
 pytest backend/tests/ -v
-```
 
-### End-to-End Prediction Pipeline Verification
-```bash
+# Multi-TIFF upload pipeline check
 python tests/test_multi_tiff_upload.py
 ```
 
----
+## Main API Endpoints
 
-## 📡 API Reference
+### System & Dataset
+- `GET /health` — Server status and whether the model loaded cleanly
+- `GET /dataset/status` — OSCD split counts and band availability
+- `GET /model/info` — Model metadata, bands, and validation metrics
+- `GET /experiments` — Saved evaluation metrics, calibration, and training history
 
-### Bi-Temporal Change Detection
-- **POST** `/api/v1/predict/bitemporal`
-  - **Payload**: `multipart/form-data` with `file_t1` (Pre-event image) and `file_t2` (Post-event image)
-  - **Returns**: Change percentage, detected hotspot clusters, binary change mask, confidence scores, and land-use advisory recommendations.
+### Dataset Inference
+- `POST /predict` — Run change detection on a dataset sample
+- `POST /predict/uncertainty` — Estimate prediction uncertainty with MC Dropout
+- `POST /explain` — Generate Grad-CAM attribution overlays
+- `POST /hotspots` — Extract and score spatial change hotspots
+- `POST /scenario` — Simulate threshold and sensitivity scenarios
 
-### Explainable AI (Grad-CAM)
-- **POST** `/api/v1/explain/gradcam`
-  - **Payload**: `multipart/form-data` with `file_t1` and `file_t2`
-  - **Returns**: High-resolution attribution heatmaps highlighting spectral and spatial regions that influenced the model's decision.
+### Custom GeoTIFF Upload (`/upload`)
+- `POST /upload/validate` — Validate uploaded single-band Sentinel-2 `.tif`/`.tiff` files
+- `POST /upload/predict` — Run tiled inference on uploaded before/after bands
+- `POST /upload/full_assessment` — Run change detection, uncertainty, Grad-CAM, and planning recommendations together
+- `POST /upload/scenario` — Run scenario analysis on an uploaded session
 
-### System Health & Model Status
-- **GET** `/api/v1/health`
-- **GET** `/api/v1/model/metrics`
+## License
 
----
-
-## 📄 License
-This project is open-source under the [MIT License](LICENSE).
+Released under the MIT License. See `LICENSE` for details.
